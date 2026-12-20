@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwen3-TTS Voice Clone</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Powered by Qwen3-TTS</p>
+      <h1>Clone a voice and generate speech <span id="status" class="status-dot loading" tabindex="0" title="Loading model status…" data-tooltip="Loading model status…" aria-label="Loading model status…"></span></h1>
+      <p class="lede">Upload or record a short reference clip, then synthesize new lines in that voice.</p>
+    </header>
+
+    <section id="tab-clone" class="panel">
+      <div class="grid">
+        <form id="clone-form" class="card">
+          <h2>Reference voice</h2>
+          <label>
+            Reference audio
+            <input id="clone-audio" name="ref_audio" type="file" accept="audio/*" />
+          </label>
+          <div class="recorder">
+            <button id="clone-record" type="button">Record</button>
+            <button id="clone-stop" type="button" disabled>Stop</button>
+            <span id="clone-record-status">No recording yet</span>
+          </div>
+          <audio id="clone-preview" controls hidden></audio>
+
+          <label>
+            Reference transcript
+            <textarea id="clone-ref-text" name="ref_text" rows="3" placeholder="Exact words spoken in the reference clip"></textarea>
+          </label>
+          <label class="check">
+            <input id="clone-xvec" name="x_vector_only" type="checkbox" />
+            Use x-vector only (no transcript, lower quality)
+          </label>
+
+          <h2>New speech</h2>
+          <label>
+            Target text
+            <textarea id="clone-text" name="text" rows="4" placeholder="Text to speak in the cloned voice" required></textarea>
+          </label>
+          <label>
+            Language
+            <select id="clone-language" name="language"></select>
+          </label>
+          <button id="clone-submit" class="primary" type="submit">Generate</button>
+          <p id="clone-error" class="error" hidden></p>
+        </form>
+
+        <div class="card result">
+          <h2>Output</h2>
+          <p class="hint">Generated audio will appear here.</p>
+          <audio id="clone-output" controls hidden></audio>
+          <button id="clone-download" class="download" type="button" hidden>Download output voice</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

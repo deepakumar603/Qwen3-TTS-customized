@@ -17,7 +17,7 @@ def main():
     print(
         "qwen_tts package.\n"
         "Use CLI entrypoints:\n"
-        "  - qwen-tts-demo\n"
+        "  - qwen-tts-server\n"
     )
 
 if __name__ == "__main__":

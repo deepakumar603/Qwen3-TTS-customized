@@ -33,7 +33,7 @@ We release **Qwen3-TTS**, a series of powerful speech generation capabilities de
     - [Voice Clone](#voice-clone)
     - [Voice Design then Clone](#voice-design-then-clone)
     - [Tokenizer Encode and Decode](#tokenizer-encode-and-decode)
-  - [Launch Local Web UI Demo](#launch-local-web-ui-demo)
+  - [Launch Local Web UI](#launch-local-web-ui)
   - [DashScope API Usage](#dashscope-api-usage)
 - [vLLM Usage](#vllm-usage)
 - [Fine Tuning](#fine-tuning)
@@ -374,49 +374,23 @@ sf.write("decode_output.wav", wavs[0], sr)
 
 For more tokenizer examples (including different input formats and batch usage), please refer to the [example codes](https://github.com/QwenLM/Qwen3-TTS/blob/main/examples/test_tokenizer_12hz.py). With those examples and the description for `Qwen3TTSTokenizer`, you can explore more advanced usage patterns.
 
-### Launch Local Web UI Demo
+### Launch Local Web UI
 
-To launch the Qwen3-TTS web ui demo, simply install the `qwen-tts` package and run `qwen-tts-demo`. Use the command below for help:
-
-```bash
-qwen-tts-demo --help
-```
-
-To launch the demo, you can use the following commands:
+Install the package, then start the local API and UI:
 
 ```bash
-# CustomVoice model
-qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice --ip 0.0.0.0 --port 8000
-# VoiceDesign model
-qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign --ip 0.0.0.0 --port 8000
-# Base model
-qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 0.0.0.0 --port 8000
+qwen-tts-server --help
+qwen-tts-server --checkpoint Qwen/Qwen3-TTS-12Hz-0.6B-Base --host 127.0.0.1 --port 8000
 ```
 
-And then open `http://<your-ip>:8000`, or access it via port forwarding in tools like VS Code.
+Open `http://127.0.0.1:8000`. The page calls these local endpoints:
 
-#### Base Model HTTPS Notes
-
-To avoid browser microphone permission issues after deploying the server, for Base model deployments, it is recommended/required to run the gradio service over **HTTPS** (especially when accessed remotely or behind modern browsers/gateways). Use `--ssl-certfile` and `--ssl-keyfile` to enable HTTPS. First we need to generate a private key and a self-signed cert (valid for 365 days):
-
-```bash
-openssl req -x509 -newkey rsa:2048 \
-  -keyout key.pem -out cert.pem \
-  -days 365 -nodes \
-  -subj "/CN=localhost"
-```
-
-Then run the demo with HTTPS:
-
-```bash
-qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base \
-  --ip 0.0.0.0 --port 8000 \
-  --ssl-certfile cert.pem \
-  --ssl-keyfile key.pem \
-  --no-ssl-verify
-```
-
-And open `https://<your-ip>:8000` to experience it. If your browser shows a warning, it’s expected for self-signed certificates. For production, use a real certificate.
+- `POST /api/clone` — clone from reference audio and generate speech
+- `POST /api/voices` — save a reusable cloned voice
+- `GET /api/voices` — list saved voices
+- `POST /api/voices/{id}/generate` — generate speech from a saved voice
+- `GET /api/voices/{id}/download` — download a saved cloned voice file
+- `DELETE /api/voices/{id}` — delete a saved voice
 
 ### DashScope API Usage
 
